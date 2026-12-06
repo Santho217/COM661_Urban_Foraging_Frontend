@@ -14,6 +14,8 @@ import {
 
 import { NearbySearch } from './nearby-search/nearby-search';
 import { HarvestCalculator } from './harvest-calculator/harvest-calculator';
+import { SpotManager } from './spot-manager/spot-manager';
+import { Foraging } from './services/foraging';
 
 // ==========================================
 // TYPES
@@ -67,7 +69,8 @@ interface CurrentUserResponse {
   standalone: true,
   imports: [
     NearbySearch,
-    HarvestCalculator
+    HarvestCalculator,
+    SpotManager
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
@@ -75,6 +78,7 @@ interface CurrentUserResponse {
 export class App {
 
   private http = inject(HttpClient);
+  private foragingService = inject(Foraging);
 
   // ========================================
   // PLANT DATABASE
@@ -393,6 +397,7 @@ export class App {
         // Flask accepted our JWT.
         // Only now do we unlock the dashboard.
 
+        this.foragingService.setAccessToken(this.accessToken);
         this.loggedInUsername.set(username);
         this.authBusy.set(false);
 
@@ -424,6 +429,7 @@ export class App {
   // ========================================
 
   logout(): void {
+    this.foragingService.setAccessToken('');
     this.accessToken = '';
     this.loggedInUsername.set('');
 
@@ -448,6 +454,10 @@ export class App {
   // ========================================
   // LOAD PLANTS AFTER VERIFIED LOGIN
   // ========================================
+
+  refreshSpots(): void {
+    this.loadSpots();
+  }
 
   private loadSpots(): void {
 

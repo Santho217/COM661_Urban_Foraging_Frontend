@@ -1,0 +1,14 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-B5AWN3I6.js    | main          | 287.73 kB |                74.39 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 287.73 kB |                74.39 kB
+
+Application bundle generation complete. [2.788 seconds] - 2026-12-06T21:43:10.005Z
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1msrc/app/app.css exceeded maximum budget. Budget 4.00 kB was not met by 850 bytes with a total of 4.85 kB.[0m
+
+
+Output location: C:\Users\elmir\Documents\COM661_Urban_Foraging_Frontend\dist\COM661_Urban_Foraging_Frontend

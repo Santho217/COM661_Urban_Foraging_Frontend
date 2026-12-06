@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 
 import {
   HttpClient,
+  HttpHeaders,
   HttpParams
 } from '@angular/common/http';
 
@@ -89,6 +90,19 @@ export class Foraging {
 
   private http = inject(HttpClient);
 
+
+  private accessToken = '';
+
+  setAccessToken(token: string): void {
+    this.accessToken = token;
+  }
+
+  private authHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      Authorization: `Bearer ${this.accessToken}`
+    });
+  }
+
   private readonly apiUrl = '/spots';
 
   // ========================================
@@ -151,7 +165,8 @@ export class Foraging {
 
     return this.http.post<SpotActionResponse>(
       this.apiUrl,
-      spot
+      spot,
+      { headers: this.authHeaders() }
     );
 
   }
@@ -169,7 +184,8 @@ export class Foraging {
 
     return this.http.put<SpotActionResponse>(
       `${this.apiUrl}/${id}`,
-      changes
+      changes,
+      { headers: this.authHeaders() }
     );
 
   }
@@ -185,7 +201,8 @@ export class Foraging {
     const id = encodeURIComponent(spotId);
 
     return this.http.delete<SpotActionResponse>(
-      `${this.apiUrl}/${id}`
+      `${this.apiUrl}/${id}`,
+      { headers: this.authHeaders() }
     );
 
   }
