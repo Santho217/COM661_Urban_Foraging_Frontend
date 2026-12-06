@@ -1,0 +1,462 @@
+
+<!-- ============================================= -->
+<!-- COM661 COURSEWORK 2 -->
+<!-- URBAN FORAGING EXPLORER -->
+<!-- CREATE / EDIT / DELETE SPOT MANAGER -->
+<!-- ============================================= -->
+
+<section class="manager-section" id="spot-manager">
+
+  <h2>🌿 Manage Foraging Spots</h2>
+
+  <p>
+    Create, update and delete fictional foraging
+    records using the Flask REST API and MongoDB.
+  </p>
+
+  <p class="manager-notice">
+    <strong>Educational Demonstration:</strong>
+    All locations and plant records are fictional.
+    They are not suitable for real-world foraging.
+  </p>
+
+  <!-- ======================================= -->
+  <!-- OPERATION SELECTOR -->
+  <!-- ======================================= -->
+
+  <div class="manager-tabs" role="group" aria-label="Choose record operation">
+
+    <button
+      type="button"
+      class="manager-tab"
+      [class.active]="mode() === 'create'"
+      [attr.aria-pressed]="mode() === 'create'"
+      [disabled]="busy()"
+      (click)="setMode('create')"
+    >
+      ➕ Add Spot
+    </button>
+
+    <button
+      type="button"
+      class="manager-tab"
+      [class.active]="mode() === 'edit'"
+      [attr.aria-pressed]="mode() === 'edit'"
+      [disabled]="busy()"
+      (click)="setMode('edit')"
+    >
+      ✏️ Edit Spot
+    </button>
+
+    <button
+      type="button"
+      class="manager-tab"
+      [class.active]="mode() === 'delete'"
+      [attr.aria-pressed]="mode() === 'delete'"
+      [disabled]="busy()"
+      (click)="setMode('delete')"
+    >
+      🗑️ Delete Spot
+    </button>
+
+  </div>
+
+  <!-- ======================================= -->
+  <!-- CREATE AND EDIT FORM -->
+  <!-- ======================================= -->
+
+  @if (mode() === 'create' || mode() === 'edit') {
+
+    <form
+      class="manager-form"
+      (submit)="saveSpot($event)"
+    >
+
+      @if (mode() === 'create') {
+
+        <h3>➕ Add a New Foraging Spot</h3>
+
+        <p>
+          Enter a unique ID and plant details to
+          create a new fictional demonstration record.
+        </p>
+
+      } @else {
+
+        <h3>✏️ Edit an Existing Foraging Spot</h3>
+
+        <p>
+          Enter an existing Spot ID and click
+          Load Spot before editing its details.
+        </p>
+
+      }
+
+      <!-- SPOT ID -->
+
+      <div class="manager-field">
+
+        <label for="manager-spot-id">
+          Spot ID
+        </label>
+
+        <input
+          id="manager-spot-id"
+          name="spotId"
+          type="text"
+          maxlength="100"
+          placeholder="Example: CW2TEST001"
+          required
+          [value]="spotId()"
+          [disabled]="busy() || (mode() === 'edit' && editLoaded())"
+          #spotIdInput
+          (input)="updateSpotId(spotIdInput.value)"
+        />
+
+        <p class="manager-help">
+          @if (mode() === 'create') {
+            Use a new, unique ID for your demonstration record.
+          } @else {
+            Enter the ID of the record you want to update.
+          }
+        </p>
+
+      </div>
+
+      <!-- LOAD EXISTING RECORD -->
+
+      @if (mode() === 'edit') {
+
+        <button
+          class="manager-button"
+          type="button"
+          [disabled]="busy() || editLoaded()"
+          (click)="loadSpotForEditing()"
+        >
+          @if (busy()) {
+            Loading...
+          } @else {
+            🔎 Load Existing Spot
+          }
+        </button>
+
+      }
+
+      <!-- ===================================== -->
+      <!-- PLANT INFORMATION -->
+      <!-- ===================================== -->
+
+      <div class="manager-field">
+
+        <label for="manager-title">
+          Foraging Spot Title
+        </label>
+
+        <input
+          id="manager-title"
+          name="title"
+          type="text"
+          maxlength="200"
+          placeholder="Example: Fictional Hazel Test Location"
+          required
+          [value]="title()"
+          [disabled]="busy() || (mode() === 'edit' && !editLoaded())"
+          #titleInput
+          (input)="updateTitle(titleInput.value)"
+        />
+
+      </div>
+
+      <div class="manager-field">
+
+        <label for="manager-species">
+          Scientific Plant Name
+        </label>
+
+        <input
+          id="manager-species"
+          name="plantSpecies"
+          type="text"
+          maxlength="200"
+          placeholder="Example: Corylus avellana"
+          required
+          [value]="plantSpecies()"
+          [disabled]="busy() || (mode() === 'edit' && !editLoaded())"
+          #speciesInput
+          (input)="updatePlantSpecies(speciesInput.value)"
+        />
+
+      </div>
+
+      <div class="manager-field">
+
+        <label for="manager-category">
+          Plant Category
+        </label>
+
+        <input
+          id="manager-category"
+          name="category"
+          type="text"
+          maxlength="100"
+          placeholder="Example: Trees and Nuts"
+          required
+          [value]="category()"
+          [disabled]="busy() || (mode() === 'edit' && !editLoaded())"
+          #categoryInput
+          (input)="updateCategory(categoryInput.value)"
+        />
+
+      </div>
+
+      <div class="manager-field">
+
+        <label for="manager-hazard">
+          Hazard Rating
+        </label>
+
+        <select
+          id="manager-hazard"
+          name="hazardRating"
+          [value]="hazardRating()"
+          [disabled]="busy() || (mode() === 'edit' && !editLoaded())"
+          #hazardInput
+          (change)="updateHazardRating(hazardInput.value)"
+        >
+          <option value="Not assessed">Not assessed</option>
+          <option value="Unverified">Unverified</option>
+          <option value="Potential hazard">Potential hazard</option>
+        </select>
+
+        <p class="manager-help">
+          These are demonstration labels, not verified
+          plant safety assessments.
+        </p>
+
+      </div>
+
+      <!-- ===================================== -->
+      <!-- GPS FIELDS - CREATE ONLY -->
+      <!-- ===================================== -->
+
+      @if (mode() === 'create') {
+
+        <h3>📍 Fictional GPS Location</h3>
+
+        <p>
+          Enter demonstration coordinates for
+          the new MongoDB record.
+        </p>
+
+        <div class="manager-coordinates">
+
+          <div class="manager-field">
+
+            <label for="manager-latitude">
+              Latitude
+            </label>
+
+            <input
+              id="manager-latitude"
+              name="latitude"
+              type="number"
+              min="-90"
+              max="90"
+              step="any"
+              required
+              [value]="latitude()"
+              [disabled]="busy()"
+              #latitudeInput
+              (input)="updateLatitude(latitudeInput.value)"
+            />
+
+          </div>
+
+          <div class="manager-field">
+
+            <label for="manager-longitude">
+              Longitude
+            </label>
+
+            <input
+              id="manager-longitude"
+              name="longitude"
+              type="number"
+              min="-180"
+              max="180"
+              step="any"
+              required
+              [value]="longitude()"
+              [disabled]="busy()"
+              #longitudeInput
+              (input)="updateLongitude(longitudeInput.value)"
+            />
+
+          </div>
+
+        </div>
+
+        <p class="manager-help">
+          Default coordinates are sample London coordinates
+          for testing only.
+        </p>
+
+      }
+
+      <!-- ===================================== -->
+      <!-- SAVE BUTTONS -->
+      <!-- ===================================== -->
+
+      <div class="manager-actions">
+
+        <button
+          class="manager-button"
+          type="submit"
+          [disabled]="busy() || (mode() === 'edit' && !editLoaded())"
+        >
+
+          @if (busy()) {
+
+            Saving...
+
+          } @else if (mode() === 'create') {
+
+            ➕ Create Foraging Spot
+
+          } @else {
+
+            💾 Save Changes
+
+          }
+
+        </button>
+
+        <button
+          class="manager-button manager-secondary"
+          type="button"
+          [disabled]="busy()"
+          (click)="clearFields(); clearMessages()"
+        >
+          Clear Form
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+  <!-- ======================================= -->
+  <!-- DELETE FORM -->
+  <!-- ======================================= -->
+
+  @if (mode() === 'delete') {
+
+    <form
+      class="manager-form"
+      (submit)="deleteSpot($event)"
+    >
+
+      <h3>🗑️ Delete a Foraging Spot</h3>
+
+      <p class="manager-delete-warning">
+        <strong>Warning:</strong>
+        Deleting a record removes it from MongoDB.
+        This action cannot be undone through this form.
+      </p>
+
+      <p>
+        Only delete a new test record that you created
+        specifically for this coursework demonstration.
+      </p>
+
+      <div class="manager-field">
+
+        <label for="delete-spot-id">
+          Spot ID to Delete
+        </label>
+
+        <input
+          id="delete-spot-id"
+          name="deleteSpotId"
+          type="text"
+          placeholder="Enter test Spot ID"
+          required
+          [value]="deleteSpotId()"
+          [disabled]="busy()"
+          #deleteIdInput
+          (input)="updateDeleteSpotId(deleteIdInput.value)"
+        />
+
+      </div>
+
+      <div class="manager-field">
+
+        <label for="delete-confirmation">
+          Confirm Spot ID
+        </label>
+
+        <input
+          id="delete-confirmation"
+          name="deleteConfirmation"
+          type="text"
+          placeholder="Type the same Spot ID again"
+          required
+          [value]="deleteConfirmation()"
+          [disabled]="busy()"
+          #confirmationInput
+          (input)="updateDeleteConfirmation(confirmationInput.value)"
+        />
+
+        <p class="manager-help">
+          Both Spot IDs must match exactly.
+        </p>
+
+      </div>
+
+      <button
+        class="manager-button manager-danger"
+        type="submit"
+        [disabled]="busy() || !deleteSpotId().trim() || deleteConfirmation().trim() !== deleteSpotId().trim()"
+      >
+
+        @if (busy()) {
+          Deleting...
+        } @else {
+          🗑️ Confirm Delete
+        }
+
+      </button>
+
+    </form>
+
+  }
+
+  <!-- ======================================= -->
+  <!-- SUCCESS AND ERROR FEEDBACK -->
+  <!-- ======================================= -->
+
+  @if (success()) {
+
+    <p class="manager-success" role="status">
+      ✅ {{ success() }}
+    </p>
+
+  }
+
+  @if (error()) {
+
+    <p class="manager-error" role="alert">
+      ⚠️ {{ error() }}
+    </p>
+
+  }
+
+  <p class="manager-footer-note">
+    All operations communicate with the Flask REST API.
+    This component is intended for fictional coursework
+    demonstration records only.
+  </p>
+
+</section>
+

@@ -1,0 +1,348 @@
+
+/* ========================================== */
+/* COM661 COURSEWORK 2 */
+/* URBAN FORAGING EXPLORER */
+/* SPOT MANAGER - ADD / EDIT / DELETE */
+/* ========================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* MAIN CONTAINER */
+
+.manager-section {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 30px auto;
+  padding: 40px;
+  background: #f3f9f5;
+  border: 1px solid #d8e9de;
+  border-radius: 18px;
+  color: #163d2c;
+}
+
+.manager-section h2 {
+  color: #145c3c;
+  font-size: 30px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+.manager-section h3 {
+  color: #17643d;
+  font-size: 23px;
+  margin: 15px 0;
+}
+
+.manager-section p {
+  line-height: 1.7;
+}
+
+/* EDUCATIONAL NOTICE */
+
+.manager-notice {
+  margin: 22px 0;
+  padding: 16px;
+  background: #e7f3eb;
+  border-left: 4px solid #17643d;
+  border-radius: 8px;
+}
+
+/* CREATE / EDIT / DELETE TABS */
+
+.manager-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.manager-tab {
+  flex: 1 1 150px;
+  padding: 15px 18px;
+  border: 2px solid #c6dfce;
+  border-radius: 10px;
+  background: white;
+  color: #17643d;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.manager-tab:hover {
+  background: #e5f2e9;
+}
+
+.manager-tab.active {
+  background: #17643d;
+  border-color: #17643d;
+  color: white;
+}
+
+.manager-tab:focus-visible {
+  outline: 3px solid #36a36b;
+  outline-offset: 3px;
+}
+
+/* FORM */
+
+.manager-form {
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+  background: white;
+  border: 1px solid #d5e6dc;
+  border-radius: 14px;
+}
+
+.manager-form h3 {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.manager-form > p {
+  margin-top: 0;
+}
+
+/* INPUT FIELDS */
+
+.manager-field {
+  min-width: 0;
+}
+
+.manager-field label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #164d36;
+}
+
+.manager-field input,
+.manager-field select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #bdd7c6;
+  border-radius: 9px;
+  background: white;
+  color: #163d2c;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.manager-field input:focus,
+.manager-field select:focus {
+  outline: 2px solid #26835b;
+  outline-offset: 2px;
+}
+
+.manager-field input:disabled,
+.manager-field select:disabled {
+  background: #edf2ee;
+  color: #647b6d;
+  cursor: not-allowed;
+}
+
+/* FIELD HELPER TEXT */
+
+.manager-help {
+  margin: 8px 0 0;
+  color: #5a7364;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* GPS COORDINATES */
+
+.manager-coordinates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ACTION BUTTONS */
+
+.manager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.manager-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 9px;
+  background: #17643d;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.manager-button:hover:not(:disabled) {
+  background: #104a30;
+}
+
+.manager-button:focus-visible {
+  outline: 3px solid #36a36b;
+  outline-offset: 3px;
+}
+
+.manager-button:disabled,
+.manager-tab:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* SECONDARY BUTTON */
+
+.manager-secondary {
+  background: #e3efe7;
+  color: #145c3c;
+}
+
+.manager-secondary:hover:not(:disabled) {
+  background: #cce3d4;
+}
+
+/* DELETE BUTTON */
+
+.manager-danger {
+  background: #a52d2d;
+  color: white;
+}
+
+.manager-danger:hover:not(:disabled) {
+  background: #842121;
+}
+
+/* DELETE WARNING */
+
+.manager-delete-warning {
+  padding: 17px;
+  background: #fff1ed;
+  border-left: 4px solid #c24735;
+  border-radius: 9px;
+  color: #87352a;
+}
+
+/* SUCCESS FEEDBACK */
+
+.manager-success {
+  margin-top: 20px;
+  padding: 16px;
+  background: #e6f5eb;
+  border-left: 4px solid #17643d;
+  border-radius: 9px;
+  color: #17643d;
+  font-weight: 600;
+}
+
+/* ERROR FEEDBACK */
+
+.manager-error {
+  margin-top: 20px;
+  padding: 16px;
+  background: #fff0ed;
+  border-left: 4px solid #bf3c31;
+  border-radius: 9px;
+  color: #9e2f27;
+  font-weight: 600;
+}
+
+/* FOOTER NOTICE */
+
+.manager-footer-note {
+  margin-top: 26px;
+  color: #52695e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================== */
+/* TABLET RESPONSIVENESS */
+/* ========================================== */
+
+@media (max-width: 768px) {
+
+  .manager-section {
+    padding: 26px 20px;
+  }
+
+  .manager-section h2 {
+    font-size: 26px;
+  }
+
+  .manager-form {
+    padding: 22px;
+  }
+
+  .manager-tabs {
+    gap: 10px;
+  }
+
+}
+
+/* ========================================== */
+/* MOBILE RESPONSIVENESS */
+/* ========================================== */
+
+@media (max-width: 600px) {
+
+  .manager-section {
+    padding: 20px 15px;
+    margin: 20px auto;
+  }
+
+  .manager-section h2 {
+    font-size: 24px;
+  }
+
+  .manager-section h3 {
+    font-size: 20px;
+  }
+
+  .manager-tabs {
+    flex-direction: column;
+  }
+
+  .manager-tab {
+    flex: none;
+    width: 100%;
+  }
+
+  .manager-form {
+    padding: 18px 15px;
+    gap: 18px;
+  }
+
+  .manager-coordinates {
+    grid-template-columns: 1fr;
+  }
+
+  .manager-actions {
+    flex-direction: column;
+  }
+
+  .manager-button {
+    width: 100%;
+  }
+
+}

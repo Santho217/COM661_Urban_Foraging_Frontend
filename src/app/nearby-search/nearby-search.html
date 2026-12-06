@@ -1,0 +1,185 @@
+
+<section class="nearby-section" id="nearby">
+
+  <h2>📍 Find Nearby Foraging Spots</h2>
+
+  <p>
+    Search the demonstration database using GPS
+    coordinates and a selected distance.
+  </p>
+
+  <p>
+    <strong>Important:</strong>
+    All foraging locations are fictional test data.
+    Results must not be used for real-world harvesting.
+  </p>
+
+  <form (submit)="searchNearby($event)"
+        style="margin-top: 25px;">
+
+    <div style="display: grid; gap: 18px;">
+
+      <div>
+        <label for="nearby-latitude">
+          <strong>Latitude</strong>
+        </label>
+
+        <input
+          id="nearby-latitude"
+          type="number"
+          step="any"
+          min="-90"
+          max="90"
+          required
+          [value]="latitude()"
+          #latInput
+          (input)="updateLatitude(latInput.value)"
+          style="display: block; width: 100%; box-sizing: border-box; padding: 13px; margin-top: 8px; border: 1px solid #bcd8c5; border-radius: 8px;"
+        />
+      </div>
+
+      <div>
+        <label for="nearby-longitude">
+          <strong>Longitude</strong>
+        </label>
+
+        <input
+          id="nearby-longitude"
+          type="number"
+          step="any"
+          min="-180"
+          max="180"
+          required
+          [value]="longitude()"
+          #lonInput
+          (input)="updateLongitude(lonInput.value)"
+          style="display: block; width: 100%; box-sizing: border-box; padding: 13px; margin-top: 8px; border: 1px solid #bcd8c5; border-radius: 8px;"
+        />
+      </div>
+
+      <div>
+        <label for="nearby-radius">
+          <strong>Search Radius (metres)</strong>
+        </label>
+
+        <input
+          id="nearby-radius"
+          type="number"
+          min="1"
+          max="100000"
+          step="1"
+          required
+          [value]="radiusMetres()"
+          #radiusInput
+          (input)="updateRadius(radiusInput.value)"
+          style="display: block; width: 100%; box-sizing: border-box; padding: 13px; margin-top: 8px; border: 1px solid #bcd8c5; border-radius: 8px;"
+        />
+      </div>
+
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+
+      <button
+        class="clear-button"
+        type="button"
+        [disabled]="loading()"
+        (click)="useCurrentLocation()"
+      >
+        📍 Use My Location
+      </button>
+
+      <button
+        class="clear-button"
+        type="submit"
+        [disabled]="loading()"
+      >
+        @if (loading()) {
+          Searching...
+        } @else {
+          🔎 Search Nearby Spots
+        }
+      </button>
+
+    </div>
+
+  </form>
+
+  @if (locationMessage()) {
+    <p role="status" style="margin-top: 18px;">
+      {{ locationMessage() }}
+    </p>
+  }
+
+  @if (error()) {
+    <p role="alert" style="color: #a52a2a; margin-top: 18px;">
+      {{ error() }}
+    </p>
+  }
+
+  @if (searched()) {
+
+    <div style="margin-top: 30px;">
+
+      <h3>Nearby Search Results</h3>
+
+      <p>
+        Found <strong>{{ nearbySpots().length }}</strong>
+        demonstration spots within your selected radius.
+      </p>
+
+      @if (nearbySpots().length === 0) {
+
+        <p>
+          No demonstration spots found in this area.
+          Try increasing the radius or changing the coordinates.
+        </p>
+
+      } @else {
+
+        <div class="feature-grid">
+
+          @for (spot of nearbySpots(); track spot.spot_id) {
+
+            <article class="feature-card">
+
+              <h3>🌱 {{ spot.title }}</h3>
+
+              <p>
+                <strong>Scientific Name:</strong>
+                {{ spot.plant_species }}
+              </p>
+
+              <p>
+                <strong>Category:</strong>
+                {{ spot.category }}
+              </p>
+
+              <p>
+                <strong>Spot ID:</strong>
+                {{ spot.spot_id }}
+              </p>
+
+              <p>
+                <strong>Distance:</strong>
+                {{ spot.distance_m }} metres
+              </p>
+
+              <p>
+                <strong>Hazard Rating:</strong>
+                {{ spot.hazard_rating }}
+              </p>
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</section>

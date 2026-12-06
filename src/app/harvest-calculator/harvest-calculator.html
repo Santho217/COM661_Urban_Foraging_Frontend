@@ -1,0 +1,234 @@
+
+<!-- ============================================= -->
+<!-- COM661 COURSEWORK 2 - HARVEST CALCULATOR -->
+<!-- ============================================= -->
+
+<section class="harvest-section" id="harvest">
+
+  <h2>🧮 Harvest Calculator</h2>
+
+  <p>
+    Calculate quantities and portions using
+    a fictional harvesting scenario.
+  </p>
+
+  <p class="harvest-notice">
+    <strong>Important:</strong>
+    This calculator is for educational
+    demonstration only. The scenario limit is
+    a user-entered example, not a safe or
+    sustainable real-world harvesting allowance.
+  </p>
+
+  <!-- CALCULATOR FORM -->
+
+  <form
+    (submit)="calculateHarvest($event)"
+    class="harvest-form"
+  >
+
+    <!-- HARVESTED WEIGHT -->
+
+    <div class="harvest-field">
+
+      <label for="harvest-weight">
+        <strong>Harvested Weight (grams)</strong>
+      </label>
+
+      <input
+        id="harvest-weight"
+        type="number"
+        min="0"
+        step="any"
+        required
+        [value]="harvestedWeight()"
+        #weightInput
+        (input)="updateHarvestedWeight(weightInput.value)"
+      />
+
+    </div>
+
+    <!-- FICTIONAL SCENARIO LIMIT -->
+
+    <div class="harvest-field">
+
+      <label for="harvest-limit">
+        <strong>Fictional Scenario Limit (grams)</strong>
+      </label>
+
+      <input
+        id="harvest-limit"
+        type="number"
+        min="0.01"
+        step="any"
+        required
+        [value]="scenarioLimit()"
+        #limitInput
+        (input)="updateScenarioLimit(limitInput.value)"
+      />
+
+    </div>
+
+    <!-- PORTIONS -->
+
+    <div class="harvest-field">
+
+      <label for="harvest-portions">
+        <strong>Number of Portions</strong>
+      </label>
+
+      <input
+        id="harvest-portions"
+        type="number"
+        min="1"
+        step="1"
+        required
+        [value]="numberOfPortions()"
+        #portionsInput
+        (input)="updateNumberOfPortions(portionsInput.value)"
+      />
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="harvest-actions">
+
+      <button
+        type="submit"
+        class="harvest-button"
+      >
+        🧮 Calculate Harvest
+      </button>
+
+      <button
+        type="button"
+        class="harvest-button harvest-reset"
+        (click)="resetCalculator()"
+      >
+        Reset Calculator
+      </button>
+
+    </div>
+
+  </form>
+
+  <!-- ERROR MESSAGE -->
+
+  @if (error()) {
+
+    <p class="harvest-error" role="alert">
+      {{ error() }}
+    </p>
+
+  }
+
+  <!-- CALCULATION RESULTS -->
+
+  @if (result(); as calculation) {
+
+    <div class="harvest-results" role="status">
+
+      <h3>📊 Calculation Results</h3>
+
+      <div class="harvest-results-grid">
+
+        <div class="harvest-result-card">
+
+          <h4>Harvested Weight</h4>
+
+          <p>
+            {{ calculation.harvestedGrams }} g
+          </p>
+
+        </div>
+
+        <div class="harvest-result-card">
+
+          <h4>Fictional Scenario Limit</h4>
+
+          <p>
+            {{ calculation.scenarioLimitGrams }} g
+          </p>
+
+        </div>
+
+        <div class="harvest-result-card">
+
+          <h4>Remaining Scenario Amount</h4>
+
+          <p>
+            {{ calculation.remainingGrams }} g
+          </p>
+
+        </div>
+
+        <div class="harvest-result-card">
+
+          <h4>Weight Per Portion</h4>
+
+          <p>
+            {{ calculation.gramsPerPortion }} g
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- PORTION INFORMATION -->
+
+      <p>
+        <strong>Number of Portions:</strong>
+        {{ calculation.portions }}
+      </p>
+
+      <!-- PERCENTAGE -->
+
+      <div class="harvest-percentage">
+
+        <p>
+          <strong>
+            Percentage of Fictional Limit Used:
+          </strong>
+          {{ calculation.percentageUsed }}%
+        </p>
+
+        <progress
+          [value]="calculation.percentageUsed"
+          max="100"
+          aria-label="Percentage of fictional scenario limit used"
+        ></progress>
+
+      </div>
+
+      <!-- OVER-LIMIT WARNING -->
+
+      @if (calculation.exceedsLimit) {
+
+        <p class="harvest-warning" role="alert">
+          ⚠️ The entered quantity exceeds your
+          fictional scenario limit.
+        </p>
+
+      } @else {
+
+        <p class="harvest-success">
+          ✅ The entered quantity is within
+          your fictional scenario limit.
+        </p>
+
+      }
+
+      <p class="harvest-disclaimer">
+        These calculations are mathematical
+        demonstrations only. They do not
+        confirm that any plant is edible,
+        safe to collect, or sustainable
+        to harvest.
+      </p>
+
+    </div>
+
+  }
+
+</section>

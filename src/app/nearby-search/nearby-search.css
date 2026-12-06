@@ -1,0 +1,119 @@
+
+/* COM661 Coursework 2 */
+/* Nearby Foraging Search */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.nearby-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px;
+  margin: 30px auto;
+  background: #f3f9f5;
+  border: 1px solid #d8e9de;
+  border-radius: 18px;
+  color: #163d2c;
+}
+
+.nearby-section h2 {
+  font-size: 30px;
+  color: #145c3c;
+  margin-bottom: 18px;
+}
+
+.nearby-section h3 {
+  color: #17643d;
+  margin-bottom: 14px;
+}
+
+.nearby-section p {
+  line-height: 1.7;
+}
+
+.nearby-section label {
+  display: block;
+  color: #164d36;
+}
+
+.nearby-section input {
+  font-family: inherit;
+  font-size: 16px;
+  background: white;
+  color: #163d2c;
+}
+
+.nearby-section input:focus {
+  outline: 2px solid #26835b;
+  outline-offset: 2px;
+}
+
+.clear-button {
+  display: inline-block;
+  background: #17643d;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.clear-button:hover:not(:disabled) {
+  background: #104a30;
+}
+
+.clear-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 260px), 1fr)
+  );
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.feature-card {
+  padding: 24px;
+  background: white;
+  border: 1px solid #d5e6dc;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(20, 92, 60, 0.06);
+  overflow-wrap: anywhere;
+}
+
+.feature-card h3 {
+  margin-top: 0;
+}
+
+.feature-card p {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .nearby-section {
+    padding: 22px 16px;
+    margin: 20px auto;
+  }
+
+  .nearby-section h2 {
+    font-size: 24px;
+  }
+
+  .clear-button {
+    width: 100%;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

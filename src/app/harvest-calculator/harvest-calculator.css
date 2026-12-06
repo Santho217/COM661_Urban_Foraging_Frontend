@@ -1,0 +1,258 @@
+
+/* ========================================== */
+/* COM661 COURSEWORK 2 */
+/* URBAN FORAGING EXPLORER */
+/* HARVEST CALCULATOR STYLING */
+/* ========================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* MAIN CALCULATOR SECTION */
+
+.harvest-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px;
+  margin: 30px auto;
+  background: #f3f9f5;
+  border: 1px solid #d8e9de;
+  border-radius: 18px;
+  color: #163d2c;
+}
+
+.harvest-section h2 {
+  color: #145c3c;
+  font-size: 30px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.harvest-section h3 {
+  color: #17643d;
+  font-size: 24px;
+}
+
+.harvest-section p {
+  line-height: 1.7;
+}
+
+/* EDUCATIONAL SAFETY NOTICE */
+
+.harvest-notice {
+  background: #e7f3eb;
+  padding: 16px;
+  border-left: 4px solid #17643d;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* FORM */
+
+.harvest-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.harvest-field label {
+  display: block;
+  font-weight: 700;
+  color: #164d36;
+  margin-bottom: 10px;
+}
+
+.harvest-field input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #bdd7c6;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 16px;
+  background: white;
+  color: #163d2c;
+}
+
+.harvest-field input:focus {
+  outline: 2px solid #26835b;
+  outline-offset: 2px;
+}
+
+/* BUTTONS */
+
+.harvest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.harvest-button {
+  border: none;
+  border-radius: 9px;
+  background: #17643d;
+  color: white;
+  padding: 15px 24px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.harvest-button:hover {
+  background: #104a30;
+}
+
+.harvest-button:focus-visible {
+  outline: 3px solid #26835b;
+  outline-offset: 3px;
+}
+
+.harvest-reset {
+  background: #e3efe7;
+  color: #145c3c;
+}
+
+.harvest-reset:hover {
+  background: #cce3d4;
+}
+
+/* VALIDATION ERROR */
+
+.harvest-error {
+  background: #fff0ed;
+  color: #a02c24;
+  padding: 15px;
+  border-radius: 9px;
+  margin-top: 20px;
+}
+
+/* RESULTS SECTION */
+
+.harvest-results {
+  margin-top: 30px;
+  padding: 26px;
+  background: white;
+  border: 1px solid #d5e6dc;
+  border-radius: 14px;
+}
+
+.harvest-results h3 {
+  margin-top: 0;
+}
+
+.harvest-results-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+  gap: 16px;
+  margin: 24px 0;
+}
+
+/* RESULT CARDS */
+
+.harvest-result-card {
+  padding: 20px;
+  background: #f0f8f2;
+  border: 1px solid #d5e6dc;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.harvest-result-card h4 {
+  color: #355a46;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.harvest-result-card p {
+  color: #145c3c;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* PERCENTAGE PROGRESS */
+
+.harvest-percentage {
+  margin-top: 26px;
+}
+
+.harvest-percentage progress {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin-top: 12px;
+  accent-color: #17643d;
+}
+
+/* CALCULATION FEEDBACK */
+
+.harvest-warning {
+  background: #fff3dc;
+  color: #805000;
+  border-left: 4px solid #e4a329;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 24px;
+}
+
+.harvest-success {
+  background: #e8f6ec;
+  color: #17643d;
+  border-left: 4px solid #17643d;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 24px;
+}
+
+/* DISCLAIMER */
+
+.harvest-disclaimer {
+  color: #52695e;
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .harvest-section {
+    padding: 22px 16px;
+    margin: 20px auto;
+  }
+
+  .harvest-section h2 {
+    font-size: 24px;
+  }
+
+  .harvest-actions {
+    flex-direction: column;
+  }
+
+  .harvest-button {
+    width: 100%;
+  }
+
+  .harvest-results {
+    padding: 18px;
+  }
+
+  .harvest-results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .harvest-result-card p {
+    font-size: 22px;
+  }
+
+}
