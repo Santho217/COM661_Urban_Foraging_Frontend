@@ -1,0 +1,24 @@
+﻿
+> com661-urban-foraging-frontend@0.0.0 test
+> ng test --watch=false
+
+ÔØ» Building...
+Ô£ö Building...
+Application bundle generation complete. [4.798 seconds] - 2026-12-07T11:47:36.940Z
+
+
+ RUN  v5.1.0 C:/Users/elmir/Documents/COM661_Urban_Foraging_Frontend
+
+ Ô£ô  COM661_Urban_Foraging_Frontend  src/app/harvest-calculator/harvest-calculator.spec.ts (4 tests) 25ms
+ Ô£ô  COM661_Urban_Foraging_Frontend  src/app/services/foraging.spec.ts (5 tests) 156ms
+ Ô£ô  COM661_Urban_Foraging_Frontend  src/app/spot-manager/spot-manager.spec.ts (6 tests) 423ms
+ Ô£ô  COM661_Urban_Foraging_Frontend  src/app/app.spec.ts (5 tests) 625ms
+   Ô£ô Urban Foraging Explorer (5)
+     Ô£ô creates the application 356ms
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  11:47:37
+   Duration  6.28s (environment 62%, setup 23%, transform 6%, tests 6%, import 3%, worker 1%)
+
+
